@@ -1,24 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Robot Bobby 3D</title>
-    <style>
-      body {
-        margin: 0;
-      }
-    </style>
-    <script type="importmap">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raiku Pipe</title>
+  <style>
+    :root {
+      --g: #bfff00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #000;
+      overflow: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      user-select: none;
+    }
+
+    /* ── Overlay screens ── */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+    }
+
+    .screen.hidden {
+      display: none;
+    }
+
+    /* ── Clean text ── */
+    .neon {
+      color: var(--g);
+      letter-spacing: 1px;
+    }
+
+    h1.neon {
+      font-size: clamp(2rem, 8vw, 4rem);
+    }
+
+    h2.neon {
+      font-size: clamp(1.4rem, 5vw, 2.5rem);
+    }
+
+    .sub-neon {
+      color: var(--g);
+      font-size: clamp(1rem, 3.5vw, 1.5rem);
+      letter-spacing: 2px;
+    }
+
+    /* ── Button ── */
+    .btn {
+      background: rgba(0, 0, 0, 0.6);
+      color: var(--g);
+      border: 2px solid var(--g);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      padding: 14px 42px;
+      box-shadow: 0 0 4px var(--g), inset 0 0 4px rgba(191, 255, 0, 0.1);
+      text-shadow: 0 0 2px var(--g);
+      transition: background 0.1s, color 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      background: var(--g);
+      color: #000;
+    }
+
+    /* ── HUD ── */
+    #hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    #score-box {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      pointer-events: none;
+    }
+  </style>
+
+  <script type="importmap">
       {
-				"imports": {
-					"three": "https://cdn.jsdelivr.net/npm/three@0.161/build/three.module.js",
-          "jsm/": "https://cdn.jsdelivr.net/npm/three@0.161/examples/jsm/"
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.161/build/three.module.js",
+          "jsm/":  "https://cdn.jsdelivr.net/npm/three@0.161/examples/jsm/"
         }
-			}
+      }
     </script>
-  </head>
-  <body>
-    <script type="module" src="index.js"></script>
-  </body>
+</head>
+
+<body>
+
+  <!-- Start screen -->
+  <div id="screen-start" class="screen">
+    <h1 class="neon">Raiku Pipe</h1>
+    <button id="btn-start" class="btn">START</button>
+  </div>
+
+  <!-- Game Over screen -->
+  <div id="screen-over" class="screen hidden">
+    <h1 class="neon">Raiku Pipe</h1>
+    <h2 class="neon">Game Over</h2>
+    <p class="sub-neon">SCORE&nbsp;<span id="final-score">0</span></p>
+    <button id="btn-restart" class="btn">RETRY</button>
+  </div>
+
+  <!-- HUD (visible during play) -->
+  <div id="hud" style="display:none">
+    <div id="score-box" class="neon">SCORE <span id="score">0</span></div>
+
+
+
+
+    <script type="module" src="index.js?v=3"></script>
+</body>
+
 </html>
